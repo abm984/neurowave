@@ -239,21 +239,24 @@
       this.onPowers = o.onPowers || null;
       this.sm = null; this.smG = null; this.norm = 1;
       this.markers = o.markers || [];
+      this.win = o.window || null;          // () => window type
+      this.overlay = o.overlay || null;     // (ctx, geom) => void
       Loop.add(canvas, dt => this.tick(dt));
     }
     smooth(arr, sp, bins, a) {
       for (let k = 1; k <= bins; k++) arr[k] += (Math.sqrt(sp.power[k]) - arr[k]) * a;
     }
     tick(dt) {
-      const sp = EEG.spectrum(this.get(), this.fs);
+      const wt = this.win ? this.win() : 'hann';
+      const sp = EEG.spectrum(this.get(), this.fs, wt);
       const bins = Math.min(sp.power.length - 1, Math.floor(this.maxF / sp.df));
-      if (!this.sm) { this.sm = new Float32Array(bins + 1); this.smG = new Float32Array(bins + 1); }
+      if (!this.sm || this.sm.length !== bins + 1) { this.sm = new Float32Array(bins + 1); this.smG = new Float32Array(bins + 1); }
       const a = Math.min(1, dt * 5);
       this.smooth(this.sm, sp, bins, a);
       let mx = 0;
       for (let k = 1; k <= bins; k++) mx = Math.max(mx, this.sm[k]);
       if (this.ghost) {
-        this.smooth(this.smG, EEG.spectrum(this.ghost(), this.fs), bins, a);
+        this.smooth(this.smG, EEG.spectrum(this.ghost(), this.fs, wt), bins, a);
         for (let k = 1; k <= bins; k++) mx = Math.max(mx, this.smG[k]);
       }
       this.norm += (Math.max(mx, 1e-6) - this.norm) * Math.min(1, dt * 2.5);
@@ -316,6 +319,7 @@
         ctx.fillText(f + (f === this.maxF ? ' Hz' : ''), fx(f), top + H + 5 * dpr);
       }
       ctx.textAlign = 'left';
+      if (this.overlay) this.overlay(ctx, { w, h, dpr, fx, top, H });
     }
   }
 

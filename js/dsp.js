@@ -210,6 +210,7 @@
   /* ---------- Biquad filters (RBJ cookbook) ---------- */
   class Biquad {
     constructor(type, f0, fs = FS, Q = 0.7071) {
+      this.fs = fs;
       const w = TAU * f0 / fs, c = Math.cos(w), s = Math.sin(w), al = s / (2 * Q);
       let b0, b1, b2;
       if (type === 'lowpass') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = (1 - c) / 2; }
@@ -219,6 +220,13 @@
       this.b0 = b0 / a0; this.b1 = b1 / a0; this.b2 = b2 / a0;
       this.a1 = (-2 * c) / a0; this.a2 = (1 - al) / a0;
       this.x1 = this.x2 = this.y1 = this.y2 = 0;
+    }
+    /* magnitude of the frequency response |H(f)| */
+    mag(f) {
+      const w = TAU * f / this.fs, c1 = Math.cos(w), s1 = Math.sin(w), c2 = Math.cos(2 * w), s2 = Math.sin(2 * w);
+      const nr = this.b0 + this.b1 * c1 + this.b2 * c2, ni = -(this.b1 * s1 + this.b2 * s2);
+      const dr = 1 + this.a1 * c1 + this.a2 * c2, di = -(this.a1 * s1 + this.a2 * s2);
+      return Math.sqrt((nr * nr + ni * ni) / (dr * dr + di * di));
     }
     process(x) {
       const y = this.b0 * x + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
@@ -255,18 +263,30 @@
     }
   }
 
-  const hannCache = {};
-  function spectrum(samples, fs = FS) {
+  /* window functions (Harris, 1978) */
+  const WINDOWS = {
+    rect:     { name: 'Rectangular', sidelobe: -13, fn: () => 1 },
+    hann:     { name: 'Hann',        sidelobe: -31, fn: (i, n) => 0.5 - 0.5 * Math.cos(TAU * i / (n - 1)) },
+    hamming:  { name: 'Hamming',     sidelobe: -43, fn: (i, n) => 0.54 - 0.46 * Math.cos(TAU * i / (n - 1)) },
+    blackman: { name: 'Blackman',    sidelobe: -58, fn: (i, n) => 0.42 - 0.5 * Math.cos(TAU * i / (n - 1)) + 0.08 * Math.cos(2 * TAU * i / (n - 1)) },
+  };
+  const winCache = {};
+  function windowArray(type, n) {
+    const key = type + ':' + n;
+    return winCache[key] || (winCache[key] = Float32Array.from({ length: n }, (_, i) => WINDOWS[type].fn(i, n)));
+  }
+
+  function spectrum(samples, fs = FS, type = 'hann') {
     const n = samples.length;
-    const win = hannCache[n] || (hannCache[n] = Float32Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(TAU * i / (n - 1))));
-    let mean = 0;
-    for (let i = 0; i < n; i++) mean += samples[i];
+    const win = windowArray(type, n);
+    let mean = 0, wss = 0;
+    for (let i = 0; i < n; i++) { mean += samples[i]; wss += win[i] * win[i]; }
     mean /= n;
     const re = new Float64Array(n), im = new Float64Array(n);
     for (let i = 0; i < n; i++) re[i] = (samples[i] - mean) * win[i];
     fft(re, im);
     const power = new Float32Array(n / 2);
-    for (let k = 0; k < n / 2; k++) power[k] = (re[k] * re[k] + im[k] * im[k]) / n;
+    for (let k = 0; k < n / 2; k++) power[k] = (re[k] * re[k] + im[k] * im[k]) / wss;
     return { power, df: fs / n };
   }
 
@@ -284,5 +304,5 @@
     return { abs, rel };
   }
 
-  global.EEG = { FS, TAU, BANDS, BAND, TRANSIENTS, Source, Shared, Biquad, fft, spectrum, bandPowers, rand, gauss, g, zeroMix };
+  global.EEG = { FS, TAU, BANDS, BAND, TRANSIENTS, WINDOWS, windowArray, Source, Shared, Biquad, fft, spectrum, bandPowers, rand, gauss, g, zeroMix };
 })(typeof window !== 'undefined' ? window : globalThis);

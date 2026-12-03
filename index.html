@@ -64,13 +64,14 @@
       <canvas id="heroCanvas" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-content">
-        <p class="eyebrow"><span class="live-dot"></span> Live simulated EEG · 8 channels</p>
+        <p class="eyebrow"><span class="live-dot"></span> Simulated EEG · 8 channels · <a href="#how-sim">how it's made</a></p>
         <h1>Learn the <span class="grad">electric language</span> of the brain</h1>
         <p class="lead">NeuroWave is an interactive guide to electroencephalography (EEG). Watch living brainwaves, mix your own signals, explore the scalp, travel through sleep and seizures, and discover the biomarkers scientists and doctors use.</p>
         <div class="hero-cta">
           <a class="btn" href="#basics">Start learning</a>
           <a class="btn-ghost" href="#states">Jump to the brain simulator</a>
         </div>
+        <p class="hero-sub">New to the jargon? <button class="linklike" data-open-glossary>Open the glossary</button>. Every claim links to its <a href="#references">sources</a>.</p>
         <div class="stats">
           <div class="stat"><b><span data-count="86">0</span> bn</b><small>neurons in the human brain</small></div>
           <div class="stat"><b><span data-count="100">0</span> µV</b><small>typical max scalp EEG</small></div>
@@ -168,8 +169,8 @@
           </figure>
 
           <ol class="steps">
-            <li class="reveal"><span class="step-n">1</span><div><h3>Neurons talk with ions</h3><p>When neurotransmitters land on a neuron, ions flow in and out of its dendrites. These <b>postsynaptic currents</b>, not the brief spikes, are the main source of EEG.</p></div></li>
-            <li class="reveal"><span class="step-n">2</span><div><h3>Synchrony adds up</h3><p><b>Pyramidal neurons</b> in the cortex stand side by side like trees in a forest. When millions fire in rhythm, their currents add up into a single <b>dipole</b>. A detectable signal typically needs several cm² of synchronized cortex.</p></div></li>
+            <li class="reveal"><span class="step-n">1</span><div><h3>Neurons talk with ions</h3><p>Neurons keep different concentrations of ions (Na⁺, K⁺, Cl⁻, Ca²⁺) inside and outside their membranes. When neurotransmitters open ion channels, ions rush across, and current loops back through the fluid around the cells. This creates a tiny voltage field in the tissue: the <b>extracellular field potential</b>. Slow <b>postsynaptic currents</b>, not brief spikes, are its main source. <span class="cite" data-refs="buzsaki2012"></span></p></div></li>
+            <li class="reveal"><span class="step-n">2</span><div><h3>Synchrony adds up</h3><p><b>Pyramidal neurons</b> stand side by side like trees in a forest, with their long dendrites in parallel. When millions are active in rhythm, their fields add up into one <b>dipole</b>. Other cells (interneurons, stellate cells, glia) also make currents, but their shapes make their fields largely cancel at a distance. A detectable signal typically needs several cm² of synchronized cortex. <span class="cite" data-refs="nunez2006"></span></p></div></li>
             <li class="reveal"><span class="step-n">3</span><div><h3>Through the skull</h3><p>The field spreads through cerebrospinal fluid, bone and skin (<b>volume conduction</b>). By the time it reaches the scalp it is blurred and tiny, only <b>10–100 microvolts</b>.</p></div></li>
             <li class="reveal"><span class="step-n">4</span><div><h3>Amplify &amp; digitize</h3><p>A differential amplifier compares each electrode to a <b>reference</b> and boosts the signal about 10,000×. It is then sampled hundreds of times per second, typically 256–1000 Hz.</p></div></li>
           </ol>
@@ -181,6 +182,20 @@
           <div class="fact"><b>Non-invasive</b><span>Safe, silent and portable. It is used from newborn ICUs to sleep labs to consumer headbands.</span></div>
           <div class="fact"><b>Surface-biased</b><span>Mostly sees the outer cortex. Deep structures like the hippocampus are hard to detect.</span></div>
         </div>
+
+        <div class="card visit reveal">
+          <div class="visit-head">
+            <span class="visit-ico" aria-hidden="true">🩺</span>
+            <div><h3>Having an EEG? What to expect</h3><p>No mystery, no magic: here is what actually happens at a routine clinical EEG.</p></div>
+          </div>
+          <div class="visit-grid">
+            <div><h4>Before</h4><p>Wash your hair and skip conditioner, oil or gel so the electrodes make good contact. Keep taking your usual medicines unless your doctor says otherwise. Some tests ask you to sleep less the night before, because tiredness can reveal patterns.</p></div>
+            <div><h4>During</h4><p>About 20 small discs are placed on your scalp with paste or a cap, at the 10–20 positions shown in section 03. You lie still for at least 20 minutes of recording. You may be asked to open and close your eyes, breathe deeply for a few minutes, and look at a flashing light.</p></div>
+            <div><h4>Is it safe?</h4><p>Yes. EEG only <b>listens</b>: it sends no electricity into your brain and it cannot read your thoughts. It feels like having your hair styled, plus some paste to wash out afterwards.</p></div>
+            <div><h4>After</h4><p>A specialist (a neurologist or clinical neurophysiologist) reviews the whole recording page by page, so results usually come back days later. A normal EEG is common, even in people with epilepsy.</p></div>
+          </div>
+          <p class="srcs"><span>Sources</span> <span class="cite" data-refs="sinha2016,kane2017"></span></p>
+        </div>
       </div>
     </section>
 
@@ -190,7 +205,7 @@
         <header class="sec-head reveal">
           <p class="eyebrow">02 · Brainwaves</p>
           <h2>The five rhythms of the brain</h2>
-          <p class="lead">EEG is a mix of overlapping rhythms. Scientists group them into frequency <b>bands</b>, each linked to different brain states. Pick a band to see it on its own.</p>
+          <p class="lead">EEG is a mix of overlapping <b>voltage fluctuations</b>: field potentials that rise and fall at many rates at once. The <b>Fourier transform</b> splits that mix into its frequencies, and scientists group those into <b>bands</b>, each linked to different brain states. Pick a band to see it on its own.</p>
         </header>
 
         <div class="band-chips reveal" id="bandChips" role="tablist" aria-label="Brainwave bands"></div>
@@ -203,11 +218,21 @@
           <div class="card band-info" id="bandInfo" aria-live="polite"></div>
         </div>
 
+        <div class="card history reveal">
+          <div class="mixer-head">
+            <div>
+              <h3>Who decided where the bands begin and end?</h3>
+              <p>The band names are historical. Each was coined when someone first noticed a rhythm, and expert committees later standardized them. The boundaries are <b>conventions</b>, not laws of nature, and labs often shift them by about 1 Hz, so always check how a paper defined its bands.</p>
+            </div>
+          </div>
+          <ol class="timeline" id="bandHistory"></ol>
+        </div>
+
         <div class="card mixer reveal">
           <div class="mixer-head">
             <div>
               <h3>Wave mixer</h3>
-              <p>Real EEG is all bands at once. Move the sliders to blend your own brain signal and watch the <b>spectrum</b> (which frequencies are present) update live.</p>
+              <p>Real EEG is all bands at once. Move the sliders to blend your own brain signal and watch the <b>spectrum</b> (which frequencies are present) update live. The <b>shaded part</b> of the trace is exactly the stretch of signal the spectrum is computed from.</p>
             </div>
             <div class="pills" id="mixPresets" aria-label="Presets"></div>
           </div>
@@ -228,6 +253,68 @@
             </div>
           </div>
         </div>
+
+        <!-- Fourier / windowing explorer -->
+        <div class="card fourier reveal">
+          <div class="mixer-head">
+            <div>
+              <h3>From wave to spectrum: how the Fourier transform works</h3>
+              <p>Any signal can be rebuilt from sine waves. The <b>FFT</b> (fast Fourier transform) measures how much of each frequency is in a chunk of signal. To do that, it ① cuts out a <b>window</b> of the signal (the shaded part of the mixer above), ② <b>tapers</b> its edges with a window function, and ③ converts it into power per frequency. These settings drive the mixer's spectrum too. Change them and watch both. <span class="cite" data-refs="cooley1965,harris1978,cohen2014"></span></p>
+            </div>
+            <button class="btn-ghost sm" id="winSweep" aria-pressed="false">▶ Cycle through settings</button>
+          </div>
+          <div class="fourier-ctrls">
+            <div><div class="ctrl-label">① Window length (how much signal)</div><div class="pills" id="winLens"></div></div>
+            <div><div class="ctrl-label">② Window function (edge taper)</div><div class="pills" id="winTypes"></div></div>
+          </div>
+          <div class="fourier-grid">
+            <div>
+              <div class="mini-head">Segment × window = what the FFT actually sees</div>
+              <canvas id="winSeg" class="spec tall" aria-label="Windowed signal segment"></canvas>
+            </div>
+            <div>
+              <div class="mini-head">③ Power spectrum in decibels (log scale shows leakage)</div>
+              <canvas id="winSpec" class="spec tall" aria-label="Power spectrum in decibels"></canvas>
+            </div>
+          </div>
+          <div class="fourier-read" id="winRead" aria-live="polite"></div>
+        </div>
+
+        <!-- Periodic vs aperiodic -->
+        <div class="card fooof reveal">
+          <div class="mixer-head">
+            <div>
+              <h3>Periodic vs aperiodic: not every bump is a brainwave</h3>
+              <p>A power spectrum has two parts. <b>Periodic</b> activity, the true oscillations, shows up as peaks. Underneath them is a smooth <b>aperiodic</b> "1/f" background in which power falls as frequency rises. Its steepness, the <b>exponent χ</b>, is linked to the balance of excitation and inhibition. The <b>FOOOF / specparam</b> method separates the two. <span class="cite" data-refs="donoghue2020,gao2017"></span></p>
+            </div>
+          </div>
+          <div class="fooof-body">
+            <div class="fooof-ctrls">
+              <div class="ctrl-label">Scenarios</div>
+              <div class="pills" id="fooofPresets"></div>
+              <div class="sliders" id="fooofSliders"></div>
+              <label class="mini-toggle"><input type="checkbox" id="fooofLog"> log–log axes (the 1/f background becomes a straight line)</label>
+            </div>
+            <div>
+              <canvas id="fooofCanvas" class="spec fooof-cv" aria-label="Model power spectrum with periodic and aperiodic parts"></canvas>
+              <div class="bm-legend"><span><i style="background:var(--accent)"></i>full spectrum</span><span><i class="dash"></i>aperiodic (1/f) fit</span><span><i style="background:var(--alpha);opacity:.45;height:8px"></i>periodic peaks</span></div>
+              <div class="fooof-read" id="fooofRead" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="fooof-note"><b>Sustained or bursty?</b> A spectral peak looks like a steady rhythm, but in real recordings many "oscillations" arrive as short <b>bursts</b>. A beta peak can come from a few strong bursts rather than a constant hum, so averaging hides how the rhythm is used. <span class="cite" data-refs="jones2016"></span></p>
+        </div>
+
+        <!-- Band ratios -->
+        <div class="card ratios reveal">
+          <div class="mixer-head">
+            <div>
+              <h3>What do band ratios mean?</h3>
+              <p>Researchers often divide one band's power by another's, to summarize "slow vs fast" in a single number. These values are computed <b>live from your mixer</b> above: try the presets. Because the signal is simulated, compare presets with each other, not with clinical cut-offs.</p>
+            </div>
+          </div>
+          <div class="ratio-list" id="ratioList"></div>
+          <p class="fooof-note"><b>Read ratios with care.</b> A ratio can rise because the top went up <i>or</i> because the bottom went down. It also shifts with the aperiodic background (see above), with age, with eyes open or closed, and with the electrode used. <span class="cite" data-refs="donoghue2020,babiloni2020"></span></p>
+        </div>
       </div>
     </section>
 
@@ -239,6 +326,9 @@
           <h2>The 10–20 system: a map of the head</h2>
           <p class="lead">Electrodes are placed at standard positions so recordings can be compared worldwide. <b>Letters</b> name the brain region and <b>numbers</b> the side: odd = left, even = right, <b>z</b> = midline. Click any electrode.</p>
         </header>
+        <div class="origin-note reveal">
+          <p><b>Where the system comes from.</b> Herbert Jasper's <b>10–20 system</b> (1958) defined 19 scalp positions plus ear references, spaced at 10% and 20% of the distances between the nasion (bridge of the nose), the inion (bump at the back of the skull) and the ears. For denser research caps it was extended to the <b>10–10</b> system (about 70 positions) and the <b>10–5</b> system (over 300). Modern nomenclature renamed old T3/T4/T5/T6 to <b>T7/T8/P7/P8</b>, which is what you see here. <span class="cite" data-refs="jasper1958,chatrian1985,oostenveld2001,acharya2016"></span></p>
+        </div>
 
         <div class="scalp-grid">
           <div class="card scalp-card reveal">
@@ -256,8 +346,21 @@
           <div class="scalp-side">
             <div class="card elec-info reveal" id="elecInfo" aria-live="polite"></div>
             <div class="card reveal">
-              <div class="card-head"><span class="live-dot"></span>Live signal at selected electrode</div>
-              <canvas id="elecTrace" class="trace-md" aria-label="Live EEG at selected electrode"></canvas>
+              <div class="card-head"><span class="live-dot"></span>Simulated signal at selected electrode</div>
+              <canvas id="elecTrace" class="trace-md" aria-label="Simulated EEG at selected electrode"></canvas>
+              <details class="how-sim" id="how-sim">
+                <summary>This is not a recording. How is it made?</summary>
+                <div>
+                  <p>Every trace on this site is generated live in your browser, following patterns described in the literature:</p>
+                  <ul>
+                    <li><b>Rhythms:</b> each band is a sum of three sine waves at nearby frequencies. Their amplitudes drift slowly at random, so the rhythm waxes and wanes like real EEG instead of humming like a pure tone.</li>
+                    <li><b>Background:</b> "pink" 1/f noise, the aperiodic part of a real spectrum.</li>
+                    <li><b>Events:</b> blinks, spindles, K-complexes and spikes arrive at random moments at a fixed average rate. This is a <b>Poisson process</b>: in each 4 ms sample there is a small, constant chance that an event starts.</li>
+                    <li><b>Scalp map:</b> each electrode gets band strengths from its brain region and the chosen situation, and the colours between electrodes are interpolated.</li>
+                  </ul>
+                  <p>Why Poisson? Individual neurons' spike trains are often modeled as roughly Poisson. EEG itself, however, is the <b>sum of synchronized synaptic currents</b> from millions of cells, which is why it shows smooth rhythms rather than random clicks. <span class="cite" data-refs="buzsaki2012"></span></p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -268,9 +371,9 @@
     <section id="states" class="alt">
       <div class="container">
         <header class="sec-head reveal">
-          <p class="eyebrow">04 · Brain state simulator</p>
+          <p class="eyebrow">04 · Brain states &amp; patterns</p>
           <h2>From wakefulness to sleep, seizures and anesthesia</h2>
-          <p class="lead">Each state of consciousness has its own EEG signature. Pick one and watch four channels <b>morph</b> in real time, or press <b>Auto tour</b> to let it play.</p>
+          <p class="lead">Each state of consciousness has its own EEG signature. Pick one and watch four channels <b>morph</b> in real time, or press <b>Auto tour</b> to let it play. Then <b>inject</b> spindles, K-complexes or spikes and see how they look across the head.</p>
         </header>
 
         <div class="states-top reveal">
@@ -295,6 +398,23 @@
           </div>
           <div class="card state-info" id="stateInfo" aria-live="polite"></div>
         </div>
+
+        <div class="card events-card reveal">
+          <div class="events-row">
+            <div>
+              <h3>Inject a pattern into the simulator</h3>
+              <p>A <b>graphoelement</b> is a waveform that experts recognise by its shape. Fire one into the 4-channel recording above and compare how strongly it appears at Fz, Cz, Pz and O1.</p>
+            </div>
+            <div class="pills" id="eventBtns"></div>
+          </div>
+          <p class="event-desc" id="eventDesc" aria-live="polite">Pick a pattern to learn what it is.</p>
+        </div>
+
+        <div class="sub-head reveal">
+          <h3>Patterns clinicians read by eye</h3>
+          <p>These are spotted directly in the raw trace, with no averaging needed. Each card shows how firm the evidence is.</p>
+        </div>
+        <div class="bio-grid" id="patternGrid"></div>
       </div>
     </section>
 
@@ -302,12 +422,11 @@
     <section id="biomarkers">
       <div class="container">
         <header class="sec-head reveal">
-          <p class="eyebrow">05 · Biomarkers</p>
+          <p class="eyebrow">05 · Biomarkers &amp; ERPs</p>
           <h2>What EEG can reveal about health</h2>
-          <p class="lead">A <b>biomarker</b> is a measurable signal that tells us something about the brain's state or health. Some are clinical standards; many are still active research. Each card shows its strength of evidence.</p>
+          <p class="lead">A <b>biomarker</b> is a measurable signal that tells us something about the brain's state or health. Some are clinical standards; many are still active research. They are grouped here by <b>how they are measured</b>, and each card shows its strength of evidence and its sources.</p>
         </header>
-        <div class="pills center reveal" id="bioFilters"></div>
-        <div class="bio-grid" id="bioGrid"></div>
+        <div id="bioGroups"></div>
       </div>
     </section>
 
@@ -317,10 +436,10 @@
         <header class="sec-head reveal">
           <p class="eyebrow">06 · Effects on the brain</p>
           <h2>What changes your brainwaves?</h2>
-          <p class="lead">Coffee, sleep loss, meditation, medication, even age all leave fingerprints on the EEG. Press <b>Simulate</b> to send any of them to the brain simulator.</p>
+          <p class="lead">Coffee, sleep loss, meditation, medication, even age all leave fingerprints on the EEG. Press <b>Simulate</b> to send any of them to the brain simulator. For substances you can also see their effect <b>during sleep</b>.</p>
         </header>
-        <div class="life-grid" id="lifeGrid"></div>
-        <p class="note reveal">These are typical group-level findings from research. Individual brains vary a lot, and EEG alone can't tell what someone ate, drank or took.</p>
+        <div id="lifeGroups"></div>
+        <p class="note reveal">These are typical group-level findings from research. Individual brains vary a lot, and EEG alone can't tell what someone ate, drank or took. Have better numbers or sources? <a href="https://github.com/abm984/neurowave/issues">Suggest them on GitHub</a>.</p>
       </div>
     </section>
 
@@ -341,13 +460,14 @@
             </div>
             <h3>1 · Add artifacts</h3>
             <div id="artToggles" class="toggles"></div>
-            <h3>2 · Apply filters</h3>
+            <h3>2 · Apply &amp; tune filters</h3>
             <div id="filterToggles" class="toggles"></div>
             <div class="ctrl-label">Mains frequency in your country</div>
             <div class="pills" id="lineHz">
               <button class="pill active" data-hz="50">50 Hz · Europe / Asia / Africa</button>
               <button class="pill" data-hz="60">60 Hz · Americas</button>
             </div>
+            <p class="srcs"><span>Sources</span> <span class="cite" data-refs="uriguen2015,widmann2015,tanner2015"></span></p>
           </div>
           <div class="lab-viz">
             <div class="card">
@@ -355,7 +475,7 @@
               <canvas id="labTrace" class="trace-lg" aria-label="Raw and filtered EEG"></canvas>
             </div>
             <div class="card">
-              <div class="card-head">Spectrum · bars = filtered · dashed line = raw</div>
+              <div class="card-head">Spectrum · bars = filtered · dashed = raw · <span class="resp-key">solid line = filter response</span></div>
               <canvas id="labSpectrum" class="spec tall" aria-label="Spectrum of raw and filtered signal"></canvas>
             </div>
             <div class="card lab-note" id="labNote" aria-live="polite"></div>
@@ -370,7 +490,7 @@
         <header class="sec-head reveal center">
           <p class="eyebrow">08 · Test yourself</p>
           <h2>Brainwave quiz</h2>
-          <p class="lead">Ten questions. Instant feedback. Can you get them all?</p>
+          <p class="lead"><span id="quizCount">Twelve</span> questions. Instant feedback. Can you get them all?</p>
         </header>
         <div class="card quiz reveal" id="quiz"></div>
       </div>
@@ -391,7 +511,35 @@
         <p id="glossEmpty" class="note" hidden>No matching terms.</p>
       </div>
     </section>
+
+    <!-- ================= REFERENCES ================= -->
+    <section id="references" class="alt">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="eyebrow">10 · References</p>
+          <h2>Sources</h2>
+          <p class="lead">Every <span class="cite-demo">(Author, year)</span> on this page links here. Papers with a DOI link to the original. Spotted an error? <a href="https://github.com/abm984/neurowave/issues">Open an issue</a>.</p>
+        </header>
+        <ol class="ref-list" id="refList"></ol>
+      </div>
+    </section>
   </main>
+
+  <button class="gloss-tab" id="glossTab" data-open-glossary aria-controls="glossDrawer" aria-expanded="false">Glossary</button>
+  <aside class="drawer" id="glossDrawer" aria-label="Glossary" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Glossary</h3>
+      <button class="icon-btn" id="glossClose" aria-label="Close glossary"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="gl-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="drawerSearch" type="search" placeholder="Search terms…" aria-label="Search glossary">
+    </div>
+    <dl class="drawer-list" id="drawerList"></dl>
+    <p id="drawerEmpty" class="note" hidden>No matching terms.</p>
+  </aside>
+  <div class="drawer-scrim" id="drawerScrim" hidden></div>
+  <div class="cite-pop" id="citePop" role="dialog" aria-label="Citation" hidden></div>
 
   <footer class="footer">
     <div class="container footer-grid">
@@ -408,6 +556,7 @@
           <li>Schomer &amp; Lopes da Silva. <i>Niedermeyer's Electroencephalography</i>.</li>
           <li>Luck, S. J. <i>An Introduction to the Event-Related Potential Technique</i>. MIT Press.</li>
           <li>AASM Manual for the Scoring of Sleep and Associated Events.</li>
+          <li><a href="#references">Full reference list →</a></li>
         </ul>
       </div>
     </div>

@@ -9,17 +9,20 @@ Every signal is **simulated live in the browser**. There are no datasets, no bac
 | Section | What you can do |
 |---|---|
 | **Hero** | Watch an 8-channel live EEG scroll behind the page |
-| **01 · Basics** | Animated diagram: pyramidal neurons → dipole → skull → electrode → amplifier |
-| **02 · Brainwaves** | Isolate delta/theta/alpha/beta/gamma; **wave mixer** with live spectrum and band-power bars |
-| **03 · Scalp map** | Clickable 10–20 head map with an animated **topographic heatmap** (eyes open/closed, movement, mental math, drowsy) |
-| **04 · Brain states** | 4-channel simulator that morphs between wakefulness, meditation, N1/N2/N3/REM sleep, absence seizure, propofol and burst suppression. Includes an **Auto tour** |
-| **05 · Biomarkers** | 11 animated cards (P300, MMN, peak alpha frequency, theta/beta ratio, frontal alpha asymmetry, 1/f exponent, 40 Hz ASSR, spikes, spindles, mu ERD, burst suppression), each with evidence level and caveats |
-| **06 · Lifestyle** | Caffeine, sleep loss, alcohol, benzodiazepines, exercise, stress, aging. Send any of them to the simulator |
-| **07 · Signal lab** | Add artifacts (blinks, EMG, line noise, drift, electrode pops) and remove them with real high-pass, low-pass and notch filters |
-| **08 · Quiz** | 10 questions with instant explanations |
-| **09 · Glossary** | Searchable EEG terms |
+| **01 · Basics** | Animated diagram from ion currents and field potentials to the electrode, plus a patient-friendly "Having an EEG? What to expect" card |
+| **02 · Brainwaves** | Isolate each band (frequency, period, amplitude); a timeline of how the bands were named and standardized; **wave mixer** with live spectrum; a **Fourier/window explorer** (window length → Δf, rectangular/Hann/Hamming/Blackman leakage); a **periodic vs aperiodic (FOOOF)** explorer; live **band ratios** with interpretations |
+| **03 · Scalp map** | Clickable 10–20 head map with an animated **topographic heatmap**, the history of 10–20 → 10–10 → 10–5, and an explanation of how the simulated signal is generated |
+| **04 · States & patterns** | 4-channel simulator (wake, meditation, N1/N2/N3/REM, absence seizure, propofol, burst suppression) with **Auto tour**; inject spindles, K-complexes, spikes, spike-and-wave or blinks; cards for patterns read by eye |
+| **05 · Biomarkers & ERPs** | Grouped into ERPs (P300, MMN, 40 Hz ASSR), resting spectral markers (PAF, TBR, FAA, 1/f exponent) and motor rhythms (mu ERD) |
+| **06 · Effects on the brain** | Substances (caffeine, alcohol, benzodiazepines; simulate awake **and asleep**) and habits (sleep loss, meditation, exercise, stress, aging), with key numbers and sources |
+| **07 · Signal lab** | Add artifacts and remove them with **tunable** high-pass, low-pass and notch filters, with the filter's frequency response drawn on the spectrum |
+| **08 · Quiz** | 12 questions with instant explanations |
+| **09 · Glossary** | Searchable EEG terms, also available from a side drawer anywhere on the page |
+| **10 · References** | 51 APA-formatted sources. Every in-text citation opens a popover with the full reference |
 
 It also has a light/dark theme, a pause-animations button, a mobile layout, keyboard support and reduced-motion support.
+
+All references live in `js/content.js` (`refs`) and are cited by key, so adding or correcting a source happens in one place.
 
 ## Run locally
 
